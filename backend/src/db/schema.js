@@ -8,7 +8,7 @@ const {
   smallint,
 } = require("drizzle-orm/mysql-core");
 
-const { sql } = require("drizzle-orm");
+const { sql, relations } = require("drizzle-orm");
 
 const roles = mysqlTable("roles", {
   id: int("id").primaryKey().autoincrement(),
@@ -96,6 +96,60 @@ const lesson_application = mysqlTable(
   ],
 );
 
+const rolesRelations = relations(roles, ({ many }) => ({
+  users: many(users),
+}));
+
+const usersRelations = relations(users, ({ one, many }) => ({
+  role: one(roles, {
+    fields: [users.role_id],
+    references: [roles.id],
+  }),
+  lessonApplications: many(lesson_application),
+}));
+
+const teachersRelations = relations(teachers, ({ many }) => ({
+  lessons: many(lessons),
+}));
+
+const subjectsRelations = relations(subjects, ({ many }) => ({
+  lessons: many(lessons),
+}));
+
+const classroomsRelations = relations(classrooms, ({ many }) => ({
+  lessons: many(lessons),
+}));
+
+const lessonsRelations = relations(lessons, ({ one, many }) => ({
+  classroom: one(classrooms, {
+    fields: [lessons.classroom_id],
+    references: [classrooms.id],
+  }),
+  teacher: one(teachers, {
+    fields: [lessons.teacher_id],
+    references: [teachers.id],
+  }),
+  subject: one(subjects, {
+    fields: [lessons.subject_id],
+    references: [subjects.id],
+  }),
+  lessonApplications: many(lesson_application),
+}));
+
+const lessonApplicationRelations = relations(
+  lesson_application,
+  ({ one }) => ({
+    user: one(users, {
+      fields: [lesson_application.user_id],
+      references: [users.id],
+    }),
+    lesson: one(lessons, {
+      fields: [lesson_application.lesson_id],
+      references: [lessons.id],
+    }),
+  }),
+);
+
 module.exports = {
   roles,
   users,
@@ -104,4 +158,11 @@ module.exports = {
   classrooms,
   lessons,
   lesson_application,
+  rolesRelations,
+  usersRelations,
+  teachersRelations,
+  subjectsRelations,
+  classroomsRelations,
+  lessonsRelations,
+  lessonApplicationRelations,
 };
