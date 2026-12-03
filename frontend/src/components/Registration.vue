@@ -230,4 +230,4 @@ export default {
       <p>&copy; 2026.</p>
     </footer>
   </div>
-</template>
+</template> 
