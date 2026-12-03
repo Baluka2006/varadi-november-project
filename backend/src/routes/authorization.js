@@ -82,6 +82,32 @@ router.post("/lessons/:id/join", async (req, res) => {
   }
 });
 
+router.get("/my-schedule", async (req, res) => {
+  const userId = +req.body;
+  if (!userId) return res.status(401).json({ error: "Be kell jelentkezned." });
 
+  try {
+    const rows = await db
+      .select({
+        lessonId: lessons.id,
+        subject: subjects.subject,
+        teacher: teachers.name,
+        classroom: classrooms.name,
+        start: lessons.start,
+        end: lessons.end,
+      })
+      .from(lesson_application)
+      .innerJoin(lessons, eq(lessons.id, lesson_application.lesson_id))
+      .innerJoin(subjects, eq(subjects.id, lessons.subject_id))
+      .innerJoin(teachers, eq(teachers.id, lessons.teacher_id))
+      .innerJoin(classrooms, eq(classrooms.id, lessons.classroom_id))
+      .where(eq(lesson_application.user_id, userId))
+      .orderBy(asc(lessons.start));
+
+    return res.status(200).json(rows);
+  } catch (err) {
+    return renderErrorHandler(err, res);
+  }
+});
 
 module.exports = router;
