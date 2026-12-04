@@ -1,3 +1,7 @@
+<script setup>
+
+</script>
+
 <script>
 export default {
   name: "Registration",
@@ -130,11 +134,13 @@ export default {
 </script>
 
 <template>
-  <div>
-    <h1>Regisztráció</h1>
+  <div class="flex flex-col min-h-screen items-center justify-center bg-gray-100 font-sans text-justify">
+    <div class="bg-white rounded-lg p-4 border-2 border-gray-200 w-150.5 flex flex-wrap">
+    <h1 class="text-center text-4xl p-4 flex-grow">Regisztráció</h1>
 
-    <form @submit.prevent="register">
-      <label for="username">Teljes név:</label>
+    <form @submit.prevent="register" class="p-2 "> 
+    <div class="flex justify-between w-80 p-1">
+      <label for="username" class="flex-grow">Teljes név:</label>
       <input
         id="username"
         v-model.trim="newUser.name"
@@ -144,8 +150,11 @@ export default {
         autocomplete="name"
         maxlength="255"
         required
+        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 w-55"
       />
+    </div>
 
+    <div class="flex justify-between w-80 p-1">
       <label for="email">E-mail cím:</label>
       <input
         id="email"
@@ -156,8 +165,11 @@ export default {
         autocomplete="email"
         maxlength="255"
         required
+        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 w-55"
       />
+      </div>
 
+      <div class="flex justify-between w-80 p-1">
       <label for="password">Jelszó:</label>
       <input
         id="password"
@@ -167,12 +179,18 @@ export default {
         autocomplete="new-password"
         minlength="8"
         required
+        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 w-55"
       />
+      </div>
+
       <p :class="{ 'error-text': newUser.password && !isPasswordStrong }">
+        <strong>
         Kérem adjon meg erős jelszót! Legalább 8 karakter, legyen benne kis- és
         nagybetű és különleges szimbólum.
+        </strong>
       </p>
 
+      <div class="flex justify-between w-80 p-1">
       <label for="passwordAgain">Jelszó ismét:</label>
       <input
         id="passwordAgain"
@@ -181,7 +199,10 @@ export default {
         name="passwordAgain"
         autocomplete="new-password"
         required
+         class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 w-55"
       />
+      </div>
+
       <p v-if="passwordsMismatch" class="error-text">
         Nem egyezik a két jelszó!
       </p>
@@ -191,6 +212,7 @@ export default {
         Jelszó mutatása
       </label>
 
+      <div class="flex justify-between w-60 p-1">
       <label for="role">Szerepkör:</label>
       <select
         id="role"
@@ -198,6 +220,7 @@ export default {
         name="role"
         :disabled="rolesLoading || !!rolesError"
         required
+        class="bg-gray-200 rounded-lg text-gray-800 border-2 border-gray-300"
       >
         <option value="" disabled>
           {{ rolesLoading ? "Betöltés..." : "Válassz szerepkört" }}
@@ -206,10 +229,16 @@ export default {
           {{ role.role }}
         </option>
       </select>
+      </div>
 
-      <div v-if="rolesError" class="error" role="alert">
+      <div v-if="rolesError" class="error text-red-600 p-2 flex justify-between w-115" role="alert">
+        <div class="w-80">
         <span>{{ rolesError }}</span>
-        <button type="button" @click="loadRoles">Újrapróbálás</button>
+        </div>
+        <div class="mt-3">
+        <button type="button" @click="loadRoles" class="bg-red-600 rounded-lg p-1 text-white 
+        hover:bg-red-900 focus:outline-none focus:ring-2 focus:ring-opacity-50">Újrapróbálás</button>
+        </div>
       </div>
 
       <div v-if="submitError" class="error" role="alert">{{ submitError }}</div>
@@ -220,14 +249,20 @@ export default {
       <button
         type="submit"
         :disabled="submitting || rolesLoading || !!rolesError"
+        class="
+        bg-blue-600 rounded-lg p-1 text-white 
+        hover:bg-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-800 focus:ring-opacity-50"
       >
         {{ submitting ? "Küldés..." : "Regisztráció" }}
       </button>
     </form>
-
-    <footer>
+  </div>
+    
+  <div class="bg-white rounded-lg p-4 text-blue-800 border-2 border-gray-200 w-150.5 mt-3">
+    <footer class="text-center">
       <h3>Siófoki SZC Mathiász János Technikum, Gimnázium és Kollégium</h3>
       <p>&copy; 2026.</p>
     </footer>
+  </div>
   </div>
 </template> 
