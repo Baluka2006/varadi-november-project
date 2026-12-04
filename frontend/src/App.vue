@@ -1,4 +1,5 @@
 <script setup>
+import Login from './components/Login.vue';
 import Registration from './components/Registration.vue';
 
 </script>
@@ -8,4 +9,5 @@ import Registration from './components/Registration.vue';
 
 <template>
   <Registration /> 
+  <Login />
 </template>
