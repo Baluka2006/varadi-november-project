@@ -117,7 +117,7 @@ export default {
     <footer class="text-center">
       <h3>Siófoki SZC Mathiász János Technikum, Gimnázium és Kollégium</h3>
       <p>&copy; 2026.</p>
-    </footer>
+    </footer> 
     
     </div>
   </div>

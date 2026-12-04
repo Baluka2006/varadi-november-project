@@ -8,6 +8,6 @@ import Registration from './components/Registration.vue';
 
 
 <template>
-  <Registration /> 
+  <!--<Registration /> -->
   <Login />
 </template>
