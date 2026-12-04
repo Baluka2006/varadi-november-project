@@ -60,11 +60,11 @@ export default {
 
 <template>
   <div class="flex flex-col min-h-screen items-center justify-center bg-gray-100 font-sans text-justify">
-  <div class="bg-white rounded-lg p-4 border-2 border-gray-200 w-150.5 flex flex-col flex-wrap">
+  <div class="bg-white rounded-lg p-4 border-2 border-gray-200 lg:w-150 md:w-80 w-80 flex flex-col flex-wrap">
     <h1 class="text-center text-4xl p-6 flex-grow">Belépés</h1>
 
     <form @submit.prevent="login">
-      <div class="flex justify-between w-80 p-1">
+      <div class="flex justify-between lg:w-80 md:w-72 w-72 p-1">
       <label for="email">E-mail cím:</label>
       <input
         id="email"
@@ -75,11 +75,11 @@ export default {
         autocomplete="email"
         maxlength="255"
         required
-        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 w-55"
+        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 lg:w-55 md:w-45 w-45"
       />
       </div>
 
-      <div class="flex justify-between w-80 p-1">
+      <div class="flex justify-between lg:w-80 md:w-72 w-72 p-1">
       <label for="password">Jelszó:</label>
       <input
         id="password"
@@ -88,11 +88,11 @@ export default {
         name="password"
         autocomplete="current-password"
         required
-        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 w-55"
+        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 lg:w-55 md:w-45 w-45"
       />
        </div>
 
-       <div class="flex justify-between w-80 p-1">
+       <div class="flex justify-between lg:w-80 md:w-72 w-72 p-1">
       <label>
         <input v-model="showPassword" type="checkbox" />
         Jelszó mutatása
@@ -113,7 +113,7 @@ export default {
     </form>
     </div>
 
-    <div class="bg-white rounded-lg p-4 text-blue-800 border-2 border-gray-200 w-150.5 mt-3">
+    <div class="bg-white rounded-lg p-4 text-blue-800 border-2 border-gray-200 lg:w-150 md:w-80 w-80 mt-3">
     <footer class="text-center">
       <h3>Siófoki SZC Mathiász János Technikum, Gimnázium és Kollégium</h3>
       <p>&copy; 2026.</p>

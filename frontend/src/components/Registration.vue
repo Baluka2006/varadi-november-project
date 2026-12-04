@@ -134,12 +134,12 @@ export default {
 </script>
 
 <template>
-  <div class="flex flex-col min-h-screen items-center justify-center bg-gray-100 font-sans text-justify">
-    <div class="bg-white rounded-lg p-4 border-2 border-gray-200 w-150.5 flex flex-wrap">
+  <div class="flex flex-col min-h-screen items-center justify-center bg-gray-100 pt-3 font-sans text-justify">
+    <div class="bg-white rounded-lg p-4 border-2 border-gray-200 lg:w-150 md:w-80 w-80 flex flex-wrap">
     <h1 class="text-center text-4xl p-4 flex-grow">Regisztráció</h1>
 
     <form @submit.prevent="register" class="p-2 "> 
-    <div class="flex justify-between w-80 p-1">
+    <div class="flex justify-between lg:w-80 md:w-72 w-72 p-1">
       <label for="username" class="flex-grow">Teljes név:</label>
       <input
         id="username"
@@ -150,11 +150,11 @@ export default {
         autocomplete="name"
         maxlength="255"
         required
-        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 w-55"
+        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 lg:w-55 md:w-45 w-45"
       />
     </div>
 
-    <div class="flex justify-between w-80 p-1">
+    <div class="flex justify-between lg:w-80 md:w-72 w-72 p-1">
       <label for="email">E-mail cím:</label>
       <input
         id="email"
@@ -165,11 +165,11 @@ export default {
         autocomplete="email"
         maxlength="255"
         required
-        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 w-55"
+        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 lg:w-55 md:w-45 w-45"
       />
       </div>
 
-      <div class="flex justify-between w-80 p-1">
+      <div class="flex justify-between lg:w-80 md:w-72 w-72 p-1">
       <label for="password">Jelszó:</label>
       <input
         id="password"
@@ -179,18 +179,18 @@ export default {
         autocomplete="new-password"
         minlength="8"
         required
-        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 w-55"
+        class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 lg:w-55 md:w-45 w-45"
       />
       </div>
 
-      <p :class="{ 'error-text': newUser.password && !isPasswordStrong }">
+      <p :class="{ 'error-text': newUser.password && !isPasswordStrong }" class="p-1 lg:w-140 md:w-70 w-70">
         <strong>
         Kérem adjon meg erős jelszót! Legalább 8 karakter, legyen benne kis- és
         nagybetű és különleges szimbólum.
         </strong>
       </p>
 
-      <div class="flex justify-between w-80 p-1">
+      <div class="flex justify-between lg:w-80 md:w-72 w-72 p-1">
       <label for="passwordAgain">Jelszó ismét:</label>
       <input
         id="passwordAgain"
@@ -199,11 +199,11 @@ export default {
         name="passwordAgain"
         autocomplete="new-password"
         required
-         class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 w-55"
+         class="bg-white rounded-lg text-gray-800 border-2 border-gray-200 lg:w-55 md:w-45 w-45"
       />
       </div>
 
-      <p v-if="passwordsMismatch" class="error-text">
+      <p v-if="passwordsMismatch" class="error-text text-red-600 p-2 flex justify-between w-115">
         Nem egyezik a két jelszó!
       </p>
 
@@ -231,17 +231,17 @@ export default {
       </select>
       </div>
 
-      <div v-if="rolesError" class="error text-red-600 p-2 flex justify-between w-115" role="alert">
-        <div class="w-80">
+      <div v-if="rolesError" class="error text-red-600 p-2 flex justify-between lg:w-115 md:w-50 w-50" role="alert">
+        <div class="lg:w-80 w-75">
         <span>{{ rolesError }}</span>
         </div>
-        <div class="mt-3">
+        <div class="lg:mt-3 md:ml-7 ml-7 mt-10">
         <button type="button" @click="loadRoles" class="bg-red-600 rounded-lg p-1 text-white 
         hover:bg-red-900 focus:outline-none focus:ring-2 focus:ring-opacity-50">Újrapróbálás</button>
         </div>
       </div>
 
-      <div v-if="submitError" class="error" role="alert">{{ submitError }}</div>
+      <div v-if="submitError" class="error text-red-600 p-2 flex justify-between w-115" role="alert">{{ submitError }}</div>
       <div v-if="successMessage" class="success" role="status">
         {{ successMessage }}
       </div>
@@ -258,7 +258,7 @@ export default {
     </form>
   </div>
     
-  <div class="bg-white rounded-lg p-4 text-blue-800 border-2 border-gray-200 w-150.5 mt-3">
+  <div class="bg-white rounded-lg p-4 text-blue-800 border-2 border-gray-200 lg:w-150 md:w-80 w-80 mb-3 mt-3">
     <footer class="text-center">
       <h3>Siófoki SZC Mathiász János Technikum, Gimnázium és Kollégium</h3>
       <p>&copy; 2026.</p>
