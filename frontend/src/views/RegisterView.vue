@@ -4,7 +4,7 @@
 
 <script>
 export default {
-  name: "Registration",
+  name: "RegisterView",
   data() {
     return {
       apiUrl: "http://localhost:3000/api/registration",

@@ -2,7 +2,7 @@
 
 <script>
 export default {
-  name: "Login",
+  name: "LoginView",
   data() {
     return {
       apiUrl: "http://localhost:3000/api/login",
