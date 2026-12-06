@@ -7,7 +7,7 @@ dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 dotenv.config({ path: path.resolve(__dirname, "../.env") });
 dotenv.config();
 
-const authRouter = require("./routes/authorization");
+const authRouter = require("./routes/auth");
 const lessonsRouter = require("./routes/lessons");
 const adminRouter = require("./routes/admin");
 
