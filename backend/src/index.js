@@ -2,37 +2,36 @@ const path = require("path");
 const dotenv = require("dotenv");
 const express = require("express");
 
-// Load shared .env from project root, with optional local fallback
+
 dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 dotenv.config({ path: path.resolve(__dirname, "../.env") });
 dotenv.config();
 
-const usersRouter = require("./routes/users");
-const authorizationRouter = require("./routes/authorization");
+const authRouter = require("./routes/authorization");
+const lessonsRouter = require("./routes/lessons");
+const adminRouter = require("./routes/admin");
 
 const app = express();
 const PROJECT_NAME = process.env.PROJECT_NAME || "fullstack";
 const PORT = process.env.BACKEND_PORT || process.env.PORT || 3000;
 const FRONTEND_PORT = process.env.FRONTEND_PORT || 5173;
 
-// Configure allowed CORS origins dynamically based on FRONTEND_PORT
+if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
+
+
 const allowedOrigins = [
   `http://localhost:${FRONTEND_PORT}`,
   `http://127.0.0.1:${FRONTEND_PORT}`,
   process.env.CORS_ORIGIN,
 ].filter(Boolean);
 
-// CORS middleware setup (supports both npm cors package and native middleware)
+
 let corsMiddleware;
 try {
   const cors = require("cors");
   corsMiddleware = cors({
     origin: (origin, callback) => {
-      if (
-        !origin ||
-        allowedOrigins.includes("*") ||
-        allowedOrigins.includes(origin)
-      ) {
+      if (!origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
       return callback(new Error(`CORS blocked for origin: ${origin}`));
@@ -40,14 +39,10 @@ try {
     credentials: true,
   });
 } catch {
-  // Built-in fallback CORS middleware
+  
   corsMiddleware = (req, res, next) => {
     const origin = req.headers.origin;
-    if (
-      !origin ||
-      allowedOrigins.includes("*") ||
-      allowedOrigins.includes(origin)
-    ) {
+    if (!origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
       if (origin) {
         res.setHeader("Access-Control-Allow-Origin", origin);
       } else {
@@ -55,12 +50,9 @@ try {
       }
       res.setHeader(
         "Access-Control-Allow-Methods",
-        "GET, POST, PUT, DELETE, OPTIONS, PATCH",
+        "GET, POST, PUT, DELETE, OPTIONS, PATCH"
       );
-      res.setHeader(
-        "Access-Control-Allow-Headers",
-        "Content-Type, Authorization",
-      );
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
       res.setHeader("Access-Control-Allow-Credentials", "true");
     }
 
@@ -74,7 +66,7 @@ try {
 app.use(corsMiddleware);
 app.use(express.json());
 
-// Health Check Endpoint
+
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     status: "ok",
@@ -88,24 +80,22 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Routes
-app.use("/api/users", usersRouter);
 
-app.use("/api/auth", authorizationRouter);
+app.use("/api", authRouter);
+app.use("/api", lessonsRouter);
+app.use("/api/admin", adminRouter);
 
-// Global Error Handler
+
 app.use((err, req, res, next) => {
   console.error("[SERVER ERROR]", err);
   res.status(500).json({
-    error: err.message || "Internal Server Error",
+    error: "Váratlan szerverhiba történt.",
   });
 });
 
 app.listen(PORT, () => {
   console.log(`==============================================`);
-  console.log(
-    `🚀 [${PROJECT_NAME}] Express API running on http://localhost:${PORT}`,
-  );
+  console.log(`🚀 [${PROJECT_NAME}] Express API running on http://localhost:${PORT}`);
   console.log(`🌐 CORS enabled for Frontend Port: ${FRONTEND_PORT}`);
   console.log(`🩺 Health check: http://localhost:${PORT}/api/health`);
   console.log(`==============================================`);

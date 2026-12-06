@@ -6,7 +6,7 @@ const { users } = require("../db/schema");
 
 const router = express.Router();
 
-// GET: Fetch all users
+
 router.get("/", async (req, res) => {
   try {
     const allUsers = await db.select().from(users);
@@ -16,7 +16,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// GET: Fetch a single user by ID
+
 router.get("/:id", async (req, res) => {
   try {
     const [user] = await db
@@ -34,7 +34,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// POST: Create a new user
+
 router.post("/", async (req, res) => {
   try {
     const { name, email } = req.body;
@@ -62,7 +62,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-// PUT: Update an existing user
+
 router.put("/:id", async (req, res) => {
   try {
     const { name, email } = req.body;
@@ -98,7 +98,7 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// DELETE: Delete a user by ID
+
 router.delete("/:id", async (req, res) => {
   try {
     const userId = Number(req.params.id);

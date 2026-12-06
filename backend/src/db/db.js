@@ -4,7 +4,7 @@ const { drizzle } = require("drizzle-orm/mysql2");
 const mysql = require("mysql2/promise");
 const schema = require("./schema");
 
-// Load shared .env from project root, with optional local fallback
+
 dotenv.config({ path: path.resolve(__dirname, "../../../.env") });
 dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 dotenv.config({ path: path.resolve(__dirname, "../.env") });

@@ -30,7 +30,7 @@ const users = mysqlTable("users", {
 
 const teachers = mysqlTable("teachers", {
   id: int("id").primaryKey().autoincrement(),
-  name: varchar("name", { length: 255 }).notNull(),
+  name: varchar("name", { length: 255 }).notNull().unique(),
 });
 
 const subjects = mysqlTable("subjects", {
@@ -40,8 +40,7 @@ const subjects = mysqlTable("subjects", {
 
 const classrooms = mysqlTable("classrooms", {
   id: int("id").primaryKey().autoincrement(),
-  name: varchar("name", { length: 255 }).notNull(),
-  capacity: smallint("capacity", {unsigned: true}).notNull(),
+  name: varchar("name", { length: 255 }).notNull().unique(),
 });
 
 const lessons = mysqlTable(
@@ -50,7 +49,8 @@ const lessons = mysqlTable(
     id: int("id").primaryKey().autoincrement(),
     start: datetime("start").notNull(),
     end: datetime("end").notNull(),
-    participants: smallint("participants", {unsigned: true}).notNull(),
+    capacity: smallint("capacity", { unsigned: true }).notNull(),
+    participants: smallint("participants", { unsigned: true }).notNull().default(0),
     classroom_id: int("classroom_id")
       .notNull()
       .references(() => classrooms.id, {
